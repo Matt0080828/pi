@@ -2,14 +2,14 @@
 
 > 語言／Language：[**繁體中文**](armv7-pi2b.md) ｜ [English](armv7-pi2b.en.md) ｜ [简体中文](armv7-pi2b.zh-CN.md) ｜ [日本語](armv7-pi2b.ja.md) ｜ [한국어](armv7-pi2b.ko.md) ｜ [Español](armv7-pi2b.es.md)
 
-**結論：可以跑；已於實體 Pi2B 驗證官方 npm 套件 v1.10.0。** 執行已發布套件不需要改動 agent 程式碼；
+**結論：可以跑；已於實體 Pi2B 驗證官方 npm 套件 v1.12.0。** 執行已發布套件不需要改動 agent 程式碼；
 本分支另外補了兩個讓「從原始碼建置」與「未來的 armv7 原生 helper」不會卡住的小修改（見下方「本分支的修改」）。
 
 - 目標板：Raspberry Pi 2 Model B（armv7l, 4×900 MHz, 921 MiB RAM），Raspbian GNU/Linux 13 (trixie)
-- 最新實機測試：**2026-12-14，`@earendil-works/pi-coding-agent@1.10.0`**，安裝器驗收 11/11 通過（這次是**就地升級**板上的全域安裝 1.8.0 → 1.10.0）；另有 8K context 的本機模型請求測試（冷 190 s／暖 16 s）。
-- 同步狀態：fork `main` 已包含 upstream 正式版 **v1.10.0**；尚未發布的 upstream `main` 其他提交未納入。
-- v1.10.0 測試記錄：[`armv7-pi2b-verification-v1.10.0.md`](armv7-pi2b-verification-v1.10.0.md)；舊記錄 [`armv7-pi2b-verification-v1.5.2.md`](armv7-pi2b-verification-v1.5.2.md) 與 [`armv7-pi2b-verification.md`](armv7-pi2b-verification.md)（v1.5.0）分別是 1.5.2 與 1.5.0 的 11/11 驗收。
-- v1.10.0 本輪驗證 CLI 啟動與本機模型請求；**模型測試未測工具呼叫或原始碼建置**。
+- 最新實機測試：**2026-12-28，`@earendil-works/pi-coding-agent@1.12.0`**，安裝器驗收 11/11 通過（這次是**就地升級**板上的全域安裝 1.10.0 → 1.12.0）；另有 8K context 的本機模型請求測試（冷 189 s／暖 17 s）。
+- 同步狀態：fork `main` 已包含 upstream 正式版 **v1.12.0**；尚未發布的 upstream `main` 其他提交未納入。
+- v1.12.0 測試記錄：[`armv7-pi2b-verification-v1.12.0.md`](armv7-pi2b-verification-v1.12.0.md)；舊記錄 [`armv7-pi2b-verification-v1.5.2.md`](armv7-pi2b-verification-v1.5.2.md) 與 [`armv7-pi2b-verification.md`](armv7-pi2b-verification.md)（v1.5.0）分別是 1.5.2 與 1.5.0 的 11/11 驗收。
+- v1.12.0 本輪驗證 CLI 啟動與本機模型請求；**模型測試未測工具呼叫或原始碼建置**。
 - 其他語言版本見本頁最上方語言列
 
 ---
@@ -20,7 +20,7 @@
 | --- | --- |
 | **Node 22 有官方 armv7l 建置，Node 23+ 沒有** | `nodejs.org/dist/index.json`：v22 全 **35/35** 版含 `linux-armv7l`（含 ≥ 22.19 的 11 版，最新 v22.23.2）；最近 12 個版本（v23+）皆無。本 repo 要求 `engines.node >= 22.19.0` → **只能在 v22 線滿足** |
 | **官方預編譯二進位不含 armv7** | release 資產只有 `linux-x64`／`linux-arm64`／`darwin-x64|arm64`／`windows-x64|arm64`，`build-binaries.yml` 的平台判斷同樣只列這四個 → 官方 tarball **不可用** |
-| **npm 套件路線沒有原生障礙** | `@earendil-works/pi-coding-agent@1.10.0`：無 `os`/`cpu` 限制、已含預打包 CLI（`dist/bundle/*.js`）、依賴為純 JS 或 wasm（`photon-node` 內含 `photon_rs_bg.wasm`）、`canvas` 只在 `devDependencies`、session backend 用 Node 內建 `node:sqlite` |
+| **npm 套件路線沒有原生障礙** | `@earendil-works/pi-coding-agent@1.12.0`：無 `os`/`cpu` 限制、已含預打包 CLI（`dist/bundle/*.js`）、依賴為純 JS 或 wasm（`photon-node` 內含 `photon_rs_bg.wasm`）、`canvas` 只在 `devDependencies`、session backend 用 Node 內建 `node:sqlite` |
 
 唯一的功能減損：TUI 的原生 X11／剪貼簿 helper（`linux-platform-x11.node`）只有 x64/arm64 prebuild，
 且載入器 `packages/tui/src/native-platform.ts` 會對其他架構直接回 `undefined`。
@@ -60,7 +60,7 @@ ln -sfn ~/opt/node-v22.23.2-linux-armv7l ~/opt/node22
 export PATH="$HOME/opt/node22/bin:$HOME/.local/bin:$PATH"
 node -v                      # v22.23.2
 npm install -g --prefix ~/.local @earendil-works/pi-coding-agent
-pi --version                 # 1.10.0
+pi --version                 # 1.12.0
 
 # 3) 持久化（加進 ~/.bashrc）
 echo 'export PATH="$HOME/opt/node22/bin:$HOME/.local/bin:$PATH"' >> ~/.bashrc
@@ -152,11 +152,11 @@ pi 0.99.2 在 Pi 2B 上以**板子自己執行的模型與伺服器**完成了�
 
 ## English summary
 
-**Yes — the published v1.10.0 CLI runs on a Raspberry Pi 2 Model B (ARMv7), verified on real hardware.**
-The in-place v1.10.0 installer acceptance passed 11/11 checks; it measured 4.92 s startup, 39 MiB Node
-baseline RSS, and a 172 MB pi package. A separate local-model test completed two requests in 190 s cold /
-16 s warm with tools disabled. Tool use and source builds were not tested; see
-[`armv7-pi2b-verification-v1.10.0.md`](armv7-pi2b-verification-v1.10.0.md). Historical v1.8.0, v1.5.2
+**Yes — the published v1.12.0 CLI runs on a Raspberry Pi 2 Model B (ARMv7), verified on real hardware.**
+The in-place v1.12.0 installer acceptance passed 11/11 checks; it measured 4.87 s startup, 39 MiB Node
+baseline RSS, and a 171 MB pi package. A separate local-model test completed two requests in 189 s cold /
+17 s warm with tools disabled. Tool use and source builds were not tested; see
+[`armv7-pi2b-verification-v1.12.0.md`](armv7-pi2b-verification-v1.12.0.md). Historical v1.8.0, v1.5.2
 and v1.5.0 records remain in `docs/`.
 
 This branch adds two optional enabling changes — `native/linux/build.sh` no longer fails the whole build on

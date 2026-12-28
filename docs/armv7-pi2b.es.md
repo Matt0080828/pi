@@ -2,17 +2,17 @@
 
 > Idioma／Language：[繁體中文](armv7-pi2b.md) ｜ [English](armv7-pi2b.en.md) ｜ [简体中文](armv7-pi2b.zh-CN.md) ｜ [日本語](armv7-pi2b.ja.md) ｜ [한국어](armv7-pi2b.ko.md) ｜ **Español**
 
-**Veredicto: sí, funciona — el paquete npm oficial v1.10.0 se probó en una Pi 2B real.** No hace falta
+**Veredicto: sí, funciona — el paquete npm oficial v1.12.0 se probó en una Pi 2B real.** No hace falta
 cambiar el código del agente para ejecutar el paquete publicado. Esta rama añade dos pequeños cambios
 "habilitadores" para que «compilar desde el código fuente en armv7» y «un futuro helper nativo para
 armv7» no queden bloqueados por la arquitectura (véase [Qué cambia esta rama](#4-qué-cambia-esta-rama)).
-La aceptación aislada de v1.5.0 (2026-11-04), la de v1.5.2 (2026-11-16) y la actualización in situ de v1.10.0 (2026-12-14) en la placa superaron las 11 comprobaciones.
+La aceptación aislada de v1.5.0 (2026-11-04), la de v1.5.2 (2026-11-16) y la actualización in situ de v1.12.0 (2026-12-28) en la placa superaron las 11 comprobaciones.
 
 - Placa objetivo: Raspberry Pi 2 Model B (armv7l, 4×900 MHz, 921 MiB de RAM), Raspbian GNU/Linux 13 (trixie)
-- Prueba de hardware más reciente: **2026-12-14 con `@earendil-works/pi-coding-agent@1.10.0`**, que actualizó in situ la instalación global de la placa de 1.8.0 a 1.10.0; además, solicitudes a un modelo local con 8K de contexto (fría 190 s / caliente 16 s).
-- Estado de sincronización: `main` del fork incluye la versión estable upstream **v1.10.0**; no incluye otros commits aún no publicados de upstream `main`.
-- Informe de v1.10.0: [`armv7-pi2b-verification-v1.10.0.md`](armv7-pi2b-verification-v1.10.0.md); el [informe de v1.5.2](armv7-pi2b-verification-v1.5.2.md) queda como histórico; el registro anterior [`armv7-pi2b-verification.md`](armv7-pi2b-verification.md) documenta la aceptación v1.5.0 (2026-11-04, 11/11).
-- La prueba del modelo v1.10.0 verificó el inicio de la CLI y solicitudes locales; **no probó llamadas a herramientas ni compilación desde código fuente**.
+- Prueba de hardware más reciente: **2026-12-28 con `@earendil-works/pi-coding-agent@1.12.0`**, que actualizó in situ la instalación global de la placa de 1.10.0 a 1.12.0; además, solicitudes a un modelo local con 8K de contexto (fría 189 s / caliente 17 s).
+- Estado de sincronización: `main` del fork incluye la versión estable upstream **v1.12.0**; no incluye otros commits aún no publicados de upstream `main`.
+- Informe de v1.12.0: [`armv7-pi2b-verification-v1.12.0.md`](armv7-pi2b-verification-v1.12.0.md); el [informe de v1.5.2](armv7-pi2b-verification-v1.5.2.md) queda como histórico; el registro anterior [`armv7-pi2b-verification.md`](armv7-pi2b-verification.md) documenta la aceptación v1.5.0 (2026-11-04, 11/11).
+- La prueba del modelo v1.12.0 verificó el inicio de la CLI y solicitudes locales; **no probó llamadas a herramientas ni compilación desde código fuente**.
 
 ---
 
@@ -22,7 +22,7 @@ La aceptación aislada de v1.5.0 (2026-11-04), la de v1.5.2 (2026-11-16) y la ac
 | --- | --- |
 | **Node 22 tiene compilaciones oficiales para armv7l; Node 23+ no** | `nodejs.org/dist/index.json`: las **35/35** versiones de v22 incluyen `linux-armv7l` (incluidas las 11 que son >= 22.19; la última es v22.23.2); ninguna de las 12 versiones más recientes (v23+) la incluye. Este repositorio exige `engines.node >= 22.19.0` → **solo la línea v22 lo cumple** |
 | **Los binarios precompilados oficiales no incluyen armv7** | Los recursos de la versión son solo `linux-x64` / `linux-arm64` / `darwin-x64|arm64` / `windows-x64|arm64`, y `build-binaries.yml` contempla exactamente esos cuatro casos → el tarball oficial **no sirve** |
-| **La ruta del paquete npm no tiene obstáculo nativo** | `@earendil-works/pi-coding-agent@1.10.0`: **sin restricción `os`/`cpu`**, incluye una CLI ya empaquetada (`dist/bundle/*.js`), sus dependencias son JS puro o wasm (`photon-node` incluye `photon_rs_bg.wasm`), `canvas` solo está en `devDependencies` y el backend de sesión usa el `node:sqlite` integrado |
+| **La ruta del paquete npm no tiene obstáculo nativo** | `@earendil-works/pi-coding-agent@1.12.0`: **sin restricción `os`/`cpu`**, incluye una CLI ya empaquetada (`dist/bundle/*.js`), sus dependencias son JS puro o wasm (`photon-node` incluye `photon_rs_bg.wasm`), `canvas` solo está en `devDependencies` y el backend de sesión usa el `node:sqlite` integrado |
 
 La única pérdida funcional: el helper nativo X11/portapapeles de la TUI (`linux-platform-x11.node`)
 solo existe precompilado para x64/arm64, y el cargador `packages/tui/src/native-platform.ts` devuelve
@@ -73,7 +73,7 @@ ln -sfn ~/opt/node-v22.23.2-linux-armv7l ~/opt/node22
 export PATH="$HOME/opt/node22/bin:$HOME/.local/bin:$PATH"
 node -v                      # v22.23.2
 npm install -g --prefix ~/.local @earendil-works/pi-coding-agent
-pi --version                 # 1.10.0
+pi --version                 # 1.12.0
 
 # 3) Persistencia (añadir a ~/.bashrc)
 echo 'export PATH="$HOME/opt/node22/bin:$HOME/.local/bin:$PATH"' >> ~/.bashrc
