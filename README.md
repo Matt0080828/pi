@@ -42,7 +42,7 @@ npm install -g --ignore-scripts @earendil-works/pi-coding-agent
 
 Pi requires Node.js 22.19 or newer. The macOS, Linux, and Windows installers can install it if needed. Pi does not require dependency lifecycle scripts for a normal npm installation.
 
-> **Independent ARMv7 / Raspberry Pi 2 verification fork.** This repository is an independent fork of [earendil-works/pi](https://github.com/earendil-works/pi), maintained by [matttest0080-prog](https://github.com/matttest0080-prog). The published `@earendil-works/pi-coding-agent` npm package is upstream's package: the CLI runs on a Raspberry Pi 2 Model B (ARMv7) with Node v22 `armv7l` installed into `$HOME` (no root) without agent code changes. The fork adds ARMv7 documentation, verification scripts, and two source-build enabling tweaks; the published `@earendil-works/pi-coding-agent@1.10.0` was verified on the board on 2026-12-14 (11/11 checks) — see [Platform support: ARMv7 / Raspberry Pi 2](#platform-support-armv7--raspberry-pi-2).
+> **Independent ARMv7 / Raspberry Pi 2 verification fork.** This repository is an independent fork of [earendil-works/pi](https://github.com/earendil-works/pi), maintained by [matttest0080-prog](https://github.com/matttest0080-prog). The published `@earendil-works/pi-coding-agent` npm package is upstream's package: the CLI runs on a Raspberry Pi 2 Model B (ARMv7) with Node v22 `armv7l` installed into `$HOME` (no root) without agent code changes. The fork adds ARMv7 documentation, verification scripts, and two source-build enabling tweaks; the published `@earendil-works/pi-coding-agent@1.12.0` was verified on the board on 2026-12-28 (11/11 checks) — see [Platform support: ARMv7 / Raspberry Pi 2](#platform-support-armv7--raspberry-pi-2).
 
 Start Pi in the directory where you want it to work:
 
@@ -97,13 +97,13 @@ npm package shown above. This fork adds ARMv7 documentation, verification script
 source-build enabling tweaks (`packages/tui/native/linux/build.sh` skips `armv7l`/`armv6l` and
 `packages/tui/src/native-platform.ts` accepts `arm`); it does not publish its own npm package.
 
-The published `@earendil-works/pi-coding-agent@1.10.0` passed the Pi2 installer acceptance on
-2026-12-14 (11/11 checks, an in-place upgrade from 1.8.0): `pi --version` started in 4.92 s, Node
-baseline RSS was 39 MiB, the Node installation occupied 187 MB, the pi package occupied 172 MB, and
+The published `@earendil-works/pi-coding-agent@1.12.0` passed the Pi2 installer acceptance on
+2026-12-28 (11/11 checks, an in-place upgrade from 1.10.0): `pi --version` started in 4.87 s, Node
+baseline RSS was 39 MiB, the Node installation occupied 187 MB, the pi package occupied 171 MB, and
 no `linux-arm` prebuild was present. Two local-model requests also completed through the board's
-llama.cpp router (cold 190 s / warm 16 s); tools were disabled, and no tool call, source build,
-gateway behaviour, or model answer quality was tested. See the [v1.10.0 hardware report](docs/armv7-pi2b-verification-v1.10.0.md);
-earlier v1.8.0, v1.5.2, and v1.5.0 reports remain historical. The TUI's X11/clipboard helper is
+llama.cpp router (cold 189 s / warm 17 s); tools were disabled, and no tool call, source build,
+gateway behaviour, or model answer quality was tested. See the [v1.12.0 hardware report](docs/armv7-pi2b-verification-v1.12.0.md);
+earlier v1.10.0, v1.8.0, v1.5.2, and v1.5.0 reports remain historical. The TUI's X11/clipboard helper is
 x64/arm64-only and is skipped by design on other architectures (the coding agent falls back to the
 command-line clipboard tools).
 
