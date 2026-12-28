@@ -2,13 +2,13 @@
 
 > 언어／Language：[繁體中文](armv7-pi2b.md) ｜ [English](armv7-pi2b.en.md) ｜ [简体中文](armv7-pi2b.zh-CN.md) ｜ [日本語](armv7-pi2b.ja.md) ｜ **한국어** ｜ [Español](armv7-pi2b.es.md)
 
-**결론: 실행됩니다. 공식 npm 패키지 v1.10.0을 실물 Pi2B에서 검증했습니다.** 공개 npm 패키지 실행에는 agent 코드 수정이 필요 없습니다. 이 브랜치의 작은 변경 두 곳은 "armv7에서 소스로 빌드"와 "향후 armv7 네이티브 helper 제작"이 아키텍처 때문에 막히지 않도록 합니다(아래 "이 브랜치의 변경"). v1.5.0(2026-11-04)과 v1.5.2(2026-11-16)의 격리 설치기 승인 검사, 그리고 v1.10.0(2026-12-14)의 인플레이스 업그레이드는 모두 11/11 통과했습니다.
+**결론: 실행됩니다. 공식 npm 패키지 v1.12.0을 실물 Pi2B에서 검증했습니다.** 공개 npm 패키지 실행에는 agent 코드 수정이 필요 없습니다. 이 브랜치의 작은 변경 두 곳은 "armv7에서 소스로 빌드"와 "향후 armv7 네이티브 helper 제작"이 아키텍처 때문에 막히지 않도록 합니다(아래 "이 브랜치의 변경"). v1.5.0(2026-11-04)과 v1.5.2(2026-11-16)의 격리 설치기 승인 검사, 그리고 v1.12.0(2026-12-28)의 인플레이스 업그레이드는 모두 11/11 통과했습니다.
 
 - 대상 보드: Raspberry Pi 2 Model B(armv7l, 4×900 MHz, 921 MiB RAM), Raspbian GNU/Linux 13 (trixie)
-- 최신 실기 테스트: **2026-12-14, 공개된 `@earendil-works/pi-coding-agent@1.10.0`**. 보드의 전역 설치를 1.8.0에서 1.10.0으로 **그 자리에서 업그레이드**했고 설치기 승인 11/11 통과. 별도로 8K context 로컬 모델 요청(콜드 190초/웜 16초)도 테스트했습니다.
-- 동기화 상태: fork `main`은 upstream 정식 **v1.10.0**을 포함합니다. 아직 공개되지 않은 upstream `main`의 추가 커밋은 포함하지 않습니다.
-- v1.10.0 보고서: [`armv7-pi2b-verification-v1.10.0.md`](armv7-pi2b-verification-v1.10.0.md); 이전 [v1.5.2 보고서](armv7-pi2b-verification-v1.5.2.md)는 기록으로 남습니다; 이전 로그 [`armv7-pi2b-verification.md`](armv7-pi2b-verification.md)는 v1.5.0(2026-11-04, 11/11 통과) 기록입니다.
-- v1.10.0 모델 테스트 범위는 CLI 시작과 로컬 모델 요청이며, **도구 호출과 소스 빌드는 테스트하지 않았습니다**.
+- 최신 실기 테스트: **2026-12-28, 공개된 `@earendil-works/pi-coding-agent@1.12.0`**. 보드의 전역 설치를 1.10.0에서 1.12.0으로 **그 자리에서 업그레이드**했고 설치기 승인 11/11 통과. 별도로 8K context 로컬 모델 요청(콜드 189초/웜 17초)도 테스트했습니다.
+- 동기화 상태: fork `main`은 upstream 정식 **v1.12.0**을 포함합니다. 아직 공개되지 않은 upstream `main`의 추가 커밋은 포함하지 않습니다.
+- v1.12.0 보고서: [`armv7-pi2b-verification-v1.12.0.md`](armv7-pi2b-verification-v1.12.0.md); 이전 [v1.5.2 보고서](armv7-pi2b-verification-v1.5.2.md)는 기록으로 남습니다; 이전 로그 [`armv7-pi2b-verification.md`](armv7-pi2b-verification.md)는 v1.5.0(2026-11-04, 11/11 통과) 기록입니다.
+- v1.12.0 모델 테스트 범위는 CLI 시작과 로컬 모델 요청이며, **도구 호출과 소스 빌드는 테스트하지 않았습니다**.
 
 ---
 
@@ -18,7 +18,7 @@
 | --- | --- |
 | **Node 22에는 공식 armv7l 빌드가 있고 Node 23 이상에는 없다** | `nodejs.org/dist/index.json`: v22는 **35/35** 모든 릴리스가 `linux-armv7l`을 포함(22.19 이상 11개 포함, 최신 v22.23.2). 최근 12개 릴리스(v23 이상)에는 없음. 이 저장소는 `engines.node >= 22.19.0`을 요구 → **v22 계열에서만 충족** |
 | **공식 사전 빌드 바이너리에 armv7이 없다** | 릴리스 자산은 `linux-x64` / `linux-arm64` / `darwin-x64|arm64` / `windows-x64|arm64`뿐이고 `build-binaries.yml`의 플랫폼 분기도 같은 네 가지뿐 → 공식 tarball은 **사용 불가** |
-| **npm 패키지 경로에는 네이티브 장애물이 없다** | `@earendil-works/pi-coding-agent@1.10.0`: **`os`/`cpu` 제한 없음**, 사전 빌드 CLI 포함(`dist/bundle/*.js`), 의존성은 순수 JS 또는 wasm(`photon-node`가 `photon_rs_bg.wasm` 포함), `canvas`는 `devDependencies`만, 세션 백엔드는 Node 내장 `node:sqlite` |
+| **npm 패키지 경로에는 네이티브 장애물이 없다** | `@earendil-works/pi-coding-agent@1.12.0`: **`os`/`cpu` 제한 없음**, 사전 빌드 CLI 포함(`dist/bundle/*.js`), 의존성은 순수 JS 또는 wasm(`photon-node`가 `photon_rs_bg.wasm` 포함), `canvas`는 `devDependencies`만, 세션 백엔드는 Node 내장 `node:sqlite` |
 
 유일한 기능 손실: TUI의 네이티브 X11/클립보드 helper(`linux-platform-x11.node`)는 x64/arm64
 사전 빌드만 있고, 로더 `packages/tui/src/native-platform.ts`는 다른 아키텍처에서 `undefined`를
@@ -67,7 +67,7 @@ ln -sfn ~/opt/node-v22.23.2-linux-armv7l ~/opt/node22
 export PATH="$HOME/opt/node22/bin:$HOME/.local/bin:$PATH"
 node -v                      # v22.23.2
 npm install -g --prefix ~/.local @earendil-works/pi-coding-agent
-pi --version                 # 1.10.0
+pi --version                 # 1.12.0
 
 # 3) 영구 적용 (~/.bashrc에 추가)
 echo 'export PATH="$HOME/opt/node22/bin:$HOME/.local/bin:$PATH"' >> ~/.bashrc

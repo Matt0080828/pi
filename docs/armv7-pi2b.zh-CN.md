@@ -2,14 +2,14 @@
 
 > 语言／Language：[繁體中文](armv7-pi2b.md) ｜ [English](armv7-pi2b.en.md) ｜ **简体中文** ｜ [日本語](armv7-pi2b.ja.md) ｜ [한국어](armv7-pi2b.ko.md) ｜ [Español](armv7-pi2b.es.md)
 
-**结论：可以运行；已在实体 Pi2B 上验证官方 npm 套件 v1.10.0。** 运行已发布的 npm 包不需要修改 agent 代码；
+**结论：可以运行；已在实体 Pi2B 上验证官方 npm 套件 v1.12.0。** 运行已发布的 npm 包不需要修改 agent 代码；
 本分支另外补了两处小改动，让「从源码构建」与「未来的 armv7 原生 helper」不被架构卡住（见下方「本分支的修改」）。
-v1.5.0（2026-11-04）、v1.5.2（2026-11-16）的隔离安装器验收，以及 v1.10.0（2026-12-14）在板上的就地升级，均为 11/11 通过。
+v1.5.0（2026-11-04）、v1.5.2（2026-11-16）的隔离安装器验收，以及 v1.12.0（2026-12-28）在板上的就地升级，均为 11/11 通过。
 
 - 目标板：Raspberry Pi 2 Model B（armv7l, 4×900 MHz, 921 MiB RAM），Raspbian GNU/Linux 13 (trixie)
-- 最新实机测试：**2026-12-14，`@earendil-works/pi-coding-agent@1.10.0`**，安装器验收 11/11 通过（本次是**就地升级**板上的全局安装 1.8.0 → 1.10.0），另完成 8K context 的本地模型请求测试（冷 190 秒／暖 16 秒）。
-- 同步状态：fork `main` 已包含 upstream 正式版 **v1.10.0**；未纳入 upstream `main` 中其他尚未发布的提交。
-- v1.10.0 测试记录：[`armv7-pi2b-verification-v1.10.0.md`](armv7-pi2b-verification-v1.10.0.md)；旧记录 [`armv7-pi2b-verification-v1.5.2.md`](armv7-pi2b-verification-v1.5.2.md) 与 [`armv7-pi2b-verification.md`](armv7-pi2b-verification.md)（v1.5.0）。
+- 最新实机测试：**2026-12-28，`@earendil-works/pi-coding-agent@1.12.0`**，安装器验收 11/11 通过（本次是**就地升级**板上的全局安装 1.10.0 → 1.12.0），另完成 8K context 的本地模型请求测试（冷 189 秒／暖 17 秒）。
+- 同步状态：fork `main` 已包含 upstream 正式版 **v1.12.0**；未纳入 upstream `main` 中其他尚未发布的提交。
+- v1.12.0 测试记录：[`armv7-pi2b-verification-v1.12.0.md`](armv7-pi2b-verification-v1.12.0.md)；旧记录 [`armv7-pi2b-verification-v1.5.2.md`](armv7-pi2b-verification-v1.5.2.md) 与 [`armv7-pi2b-verification.md`](armv7-pi2b-verification.md)（v1.5.0）。
 - 本次模型测试验证了 CLI 启动及本地模型请求；**未测试工具调用或源码构建**。
 
 ---
@@ -20,7 +20,7 @@ v1.5.0（2026-11-04）、v1.5.2（2026-11-16）的隔离安装器验收，以及
 | --- | --- |
 | **Node 22 有官方 armv7l 构建，Node 23+ 没有** | `nodejs.org/dist/index.json`：v22 全部 **35/35** 版含 `linux-armv7l`（含 ≥ 22.19 的 11 版，最新 v22.23.2）；最近 12 个版本（v23+）皆无。本 repo 要求 `engines.node >= 22.19.0` → **只能在 v22 线满足** |
 | **官方预编译二进制不含 armv7** | release 资产只有 `linux-x64`／`linux-arm64`／`darwin-x64|arm64`／`windows-x64|arm64`，`build-binaries.yml` 的平台判断同样只列这四个 → 官方 tarball **不可用** |
-| **npm 包路线没有原生障碍** | `@earendil-works/pi-coding-agent@1.10.0`：无 `os`/`cpu` 限制、已含预打包 CLI（`dist/bundle/*.js`）、依赖为纯 JS 或 wasm（`photon-node` 内含 `photon_rs_bg.wasm`）、`canvas` 只在 `devDependencies`、session backend 用 Node 内建 `node:sqlite` |
+| **npm 包路线没有原生障碍** | `@earendil-works/pi-coding-agent@1.12.0`：无 `os`/`cpu` 限制、已含预打包 CLI（`dist/bundle/*.js`）、依赖为纯 JS 或 wasm（`photon-node` 内含 `photon_rs_bg.wasm`）、`canvas` 只在 `devDependencies`、session backend 用 Node 内建 `node:sqlite` |
 
 唯一的功能减损：TUI 的原生 X11／剪贴板 helper（`linux-platform-x11.node`）只有 x64/arm64 预编译，
 且加载器 `packages/tui/src/native-platform.ts` 对其他架构直接返回 `undefined`。
@@ -68,7 +68,7 @@ ln -sfn ~/opt/node-v22.23.2-linux-armv7l ~/opt/node22
 export PATH="$HOME/opt/node22/bin:$HOME/.local/bin:$PATH"
 node -v                      # v22.23.2
 npm install -g --prefix ~/.local @earendil-works/pi-coding-agent
-pi --version                 # 1.10.0
+pi --version                 # 1.12.0
 
 # 3) 持久化（加进 ~/.bashrc）
 echo 'export PATH="$HOME/opt/node22/bin:$HOME/.local/bin:$PATH"' >> ~/.bashrc
